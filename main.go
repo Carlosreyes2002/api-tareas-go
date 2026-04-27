@@ -65,5 +65,12 @@ func manejarTareas(w http.ResponseWriter, r *http.Request) {
             "INSERT INTO tareas(titulo) VALUES($1) RETURNING id", t.Titulo,
         ).Scan(&t.ID)
         json.NewEncoder(w).Encode(t)
+
+        } else if r.Method == "DELETE" {
+            var t Tarea
+            json.NewDecoder(r.Body).Decode(&t)
+            db.Exec("DELETE FROM tareas WHERE id = $1", t.ID)
+            w.WriteHeader(http.StatusNoContent)
+        
     }
 }
